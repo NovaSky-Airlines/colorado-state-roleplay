@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Colorado State Roleplay</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav><div class="wrap">
+  <a class="brand" href="#top">Colorado State Roleplay</a>
+  <div class="links">
+    <a href="#about">About</a><a href="departments.html">Departments</a>
+    <a href="#rules">Rules</a><a href="#apply">Apply</a>
+  </div>
+</div></nav>
+
+<header class="hero" id="top"><div class="wrap">
+  <h1>Colorado State<br>Roleplay</h1>
+  <p class="tag">Strict • Realistic • VC Only</p>
+  <a class="btn" href="https://discord.gg/GYrmKDXA22">Join our Discord</a>
+  <a class="btn ghost" href="#apply">Apply now</a>
+  <div class="count" aria-live="polite">
+    <div><b id="members">—</b><span>members</span></div>
+    <div><b id="online">—</b><span><i class="dot"></i>online now</span></div>
+  </div>
+</div>
+<svg class="ridge" viewBox="0 0 1200 120" preserveAspectRatio="none" aria-hidden="true">
+  <path fill="#0c1a2e" d="M0 120V80l140-55 110 50 150-62 130 70 160-58 120 52 140-48 120 50 130-40V120z"/>
+</svg></header>
+
+<section id="about"><div class="wrap">
+  <h2>About us</h2>
+  <p class="lead">Colorado State Roleplay is an ERLC (Emergency Response: Liberty County) community on Roblox built around realistic, voice chat roleplay.</p>
+  <div class="grid">
+    <div class="card"><h3>Daily sessions</h3><p>Sessions start once members vote in our session polls.</p></div>
+    <div class="card"><h3>Built for realism</h3><p>Custom liveries, custom ELS, an enhanced map, and premium server settings.</p></div>
+    <div class="card"><h3>Dispatch and CAD</h3><p>Run calls through our CAD system with live dispatchers.</p></div>
+  </div>
+</div></section>
+
+<section id="departments" class="alt"><div class="wrap">
+  <h2>Departments</h2>
+  <p class="lead">Pick a department, apply, and start your career.</p>
+  <div class="grid">
+    <div class="card"><h3>Colorado State Patrol</h3><p>Highway patrol and traffic enforcement across the state.</p></div>
+    <div class="card"><h3>Denver County Sheriff's Department</h3><p>County law enforcement, jail operations, and civil process.</p></div>
+    <div class="card"><h3>Denver Police Department</h3><p>City patrol, investigations, and community response.</p></div>
+    <div class="card"><h3>Denver Fire &amp; Rescue</h3><p>Fire suppression, EMS, and rescue operations.</p></div>
+    <div class="card"><h3>Colorado Department of Transportation</h3><p>Road maintenance, tow, and incident support.</p></div>
+    <div class="card"><h3>Denver 911 Communications Center</h3><p>Answer calls and dispatch every unit.</p></div>
+  </div>
+  <p style="margin-top:28px"><a class="btn" href="departments.html">See all departments</a></p>
+</div></section>
+
+<section id="rules" class="alt"><div class="wrap">
+  <h2>Rules</h2>
+  <p class="lead">Breaking these can lead to a warning, kick, or ban.</p>
+  <div class="rules-grid" id="rulesList"></div>
+</div></section>
+
+<section id="apply" class="apply"><div class="wrap">
+  <h2>Apply now</h2>
+  <p class="lead">Applications for staff and departments are handled in our Discord. Join the server and open the apply-here channel.</p>
+  <a class="btn" href="https://discord.gg/GYrmKDXA22">Join the Discord</a>
+</div></section>
+
+<footer>© <span id="yr"></span> Colorado State Roleplay. Not affiliated with Roblox or ERLC.</footer>
+
+<script>
+/* ===== EDIT THIS PART ===== */
+const INVITE = "GYrmKDXA22"; // from discord.gg/GYrmKDXA22 (must be a permanent invite)
+
+const RULES = [
+  {title:"📌 General", items:[
+    ["1.1","Follow Discord &amp; Roblox ToS."],
+    ["1.2","Be respectful. No harassment, hate speech, or discrimination."],
+    ["1.3","No NSFW, gore, or disturbing content."],
+    ["1.4","No spam, mass pings, or unapproved ads."],
+    ["1.5","No doxxing or threats."],
+    ["1.6","Stay on topic, English only."],
+    ["1.7","No alts to evade punishments."]]},
+  {title:"🚔 Roleplay", items:[
+    ["2.1","Act realistically (no FRP)."],
+    ["2.2","No RDM, VDM, or cop baiting."],
+    ["2.3","Value your life when threatened (Fear RP)."],
+    ["2.4","No combat logging."],
+    ["2.5","NLR: after dying, forget the scene and stay away for 5 minutes."],
+    ["2.6","No metagaming, power gaming, or trolling."]]},
+  {title:"🎮 Sessions &amp; Departments", items:[
+    ["3.1","Follow Session Hosts and staff."],
+    ["3.2","Use the correct VC. No mic spam or soundboards."],
+    ["3.3","Respect peacetime and priority rules."],
+    ["3.4","911 and panic only for real emergencies."],
+    ["3.5","Wear the correct uniform and vehicles."],
+    ["3.6","No abuse of power, false arrests, or impersonation."]]},
+];
+
+/* ===== END EDIT ===== */
+
+const $ = id => document.getElementById(id);
+$("yr").textContent = new Date().getFullYear();
+
+$("rulesList").innerHTML = RULES.map(g => `
+  <div class="rule-group"><h3>${g.title}</h3>
+  <ul>${g.items.map(r => `<li><b>${r[0]}</b><span>${r[1]}</span></li>`).join("")}</ul></div>`).join("");
+
+async function loadCount(){
+  try{
+    const r = await fetch(`https://discord.com/api/v9/invites/${INVITE}?with_counts=true`);
+    const d = await r.json();
+    $("members").textContent = d.approximate_member_count.toLocaleString();
+    $("online").textContent  = d.approximate_presence_count.toLocaleString();
+  }catch(e){ console.error("Could not load member count", e); }
+}
+loadCount();
+setInterval(loadCount, 60000); // refresh every minute
+</script>
+</body>
+</html>
